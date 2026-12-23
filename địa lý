@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ôn Tập Địa Lí 12 - Chuối Vàng Studio 🍌</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            banana: {
+              50: '#FFFDF0',
+              100: '#FEF9D3',
+              200: '#FDF0A0',
+              300: '#FDE047',
+              400: '#FACC15',
+              500: '#EAB308',
+              600: '#CA8A04',
+              700: '#A16207',
+              800: '#854D0E',
+              900: '#713F12',
+            },
+            cocoa: {
+              800: '#2E2618',
+              900: '#1F1A11',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(133, 77, 14, 0.12)',
+            'card': '0 4px 20px rgba(31, 26, 17, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFDF5;
+      background-image: radial-gradient(#FDE047 0.75px, transparent 0.75px), radial-gradient(#FDE047 0.75px, #FFFDF5 0.75px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #1F1A11;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass-nav {
+      background: rgba(255, 253, 245, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .option-btn {
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .option-btn:active {
+      transform: scale(0.985);
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar for clean look */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #FDE047; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- Header Sticky -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-banana-200/80">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-banana-300 flex items-center justify-center text-2xl shadow-sm border border-banana-400/50 shrink-0">
+          🍌
+        </div>
+        <div class="truncate">
+          <h1 class="font-display font-extrabold text-base sm:text-lg text-cocoa-900 leading-tight truncate">
+            Địa Lí 12 HK1
+          </h1>
+          <p class="text-[11px] sm:text-xs font-medium text-banana-800/80 truncate">
+            Ôn thi nhanh • Giải thích & Mẹo nhớ
+          </p>
+        </div>
+      </div>
+
+      <!-- Progress Badge -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5 bg-white border border-banana-200 px-3 py-1.5 rounded-full shadow-sm">
+          <span class="text-xs font-semibold text-cocoa-800">Điểm:</span>
+          <span id="scoreDisplay" class="text-xs font-extrabold text-emerald-600">0/0</span>
+        </div>
+        <button id="shuffleBtn" onclick="shuffleCurrentExam()"
+          class="flex items-center gap-1.5 bg-banana-400 hover:bg-banana-300 active:scale-95 text-cocoa-900 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-2xl border border-banana-500/40 shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Đảo đề</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Exam Selector Tabs -->
+    <div class="max-w-4xl mx-auto px-4 pb-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex bg-banana-100/90 p-1 rounded-2xl border border-banana-200/80">
+        <button onclick="switchExam(1)" id="tabExam1"
+          class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-cocoa-900 shadow-sm cursor-pointer">
+          Đề 1
+        </button>
+        <button onclick="switchExam(2)" id="tabExam2"
+          class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition text-banana-800 hover:text-cocoa-900 cursor-pointer">
+          Đề 2
+        </button>
+      </div>
+
+      <!-- Mobile Score + Reset -->
+      <div class="flex items-center gap-2">
+        <div class="sm:hidden flex items-center gap-1 bg-white border border-banana-200 px-2.5 py-1 rounded-xl text-xs font-bold">
+          <span>✅</span>
+          <span id="scoreDisplayMobile" class="text-emerald-600">0/0</span>
+        </div>
+        <button onclick="resetCurrentExam()"
+          class="text-xs font-semibold text-banana-800 hover:text-cocoa-900 bg-white/90 hover:bg-white border border-banana-200 px-3 py-1.5 rounded-xl transition cursor-pointer">
+          Làm lại đề
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin Progress Bar -->
+    <div class="w-full h-1 bg-banana-100 overflow-hidden">
+      <div id="progressBar" class="h-full bg-banana-400 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 sm:py-7">
+
+    <!-- Status Banner (Toast-like inline info) -->
+    <div id="toastBanner" class="hidden mb-4 bg-cocoa-900 text-banana-200 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-soft flex items-center justify-between fade-in">
+      <span id="toastText">Đã đảo thứ tự câu hỏi và đáp án trong đề!</span>
+      <button onclick="document.getElementById('toastBanner').classList.add('hidden')" class="text-banana-300 font-bold ml-3 cursor-pointer">✕</button>
+    </div>
+
+    <!-- Part Filter Pills -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-5 no-scrollbar">
+      <button onclick="filterPart('all')" id="filter-all" class="part-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-cocoa-900 text-banana-300 shadow-sm cursor-pointer">
+        Tất cả các phần
+      </button>
+      <button onclick="filterPart('mcq')" id="filter-mcq" class="part-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-banana-200 text-cocoa-800 hover:bg-banana-50 cursor-pointer">
+        Phần I: Trắc nghiệm (18 câu)
+      </button>
+      <button onclick="filterPart('tf')" id="filter-tf" class="part-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-banana-200 text-cocoa-800 hover:bg-banana-50 cursor-pointer">
+        Phần II: Đúng / Sai (4 câu)
+      </button>
+      <button onclick="filterPart('short')" id="filter-short" class="part-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-banana-200 text-cocoa-800 hover:bg-banana-50 cursor-pointer">
+        Phần III: Trả lời ngắn (6 câu)
+      </button>
+    </div>
+
+    <!-- Quick Formula / Cheat Sheet Toggle -->
+    <div class="mb-6 bg-banana-100/80 border border-banana-300/70 rounded-3xl overflow-hidden shadow-card">
+      <button onclick="toggleCheatSheet()" class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between text-left cursor-pointer">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">💡</span>
+          <div>
+            <p class="font-display font-bold text-sm text-cocoa-900">Bí kíp công thức tính nhanh Phần III</p>
+            <p class="text-[11px] sm:text-xs text-banana-800">Bấm để xem/ẩn công thức chênh lệch, mật độ dân số, năng suất, tốc độ tăng trưởng...</p>
+          </div>
+        </div>
+        <span id="cheatChevron" class="text-banana-800 font-bold transition-transform duration-200">▼</span>
+      </button>
+      <div id="cheatSheetBody" class="hidden px-4 sm:px-5 pb-4 pt-1 border-t border-banana-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+        <div class="bg-white/90 p-3 rounded-2xl border border-banana-200">
+          <p class="font-bold text-banana-800">1. Chênh lệch</p>
+          <p class="text-cocoa-800 mt-0.5">Lấy <strong>Số lớn − Số nhỏ</strong> (chú ý đơn vị).</p>
+        </div>
+        <div class="bg-white/90 p-3 rounded-2xl border border-banana-200">
+          <p class="font-bold text-banana-800">2. Sản lượng lúa</p>
+          <p class="text-cocoa-800 mt-0.5"><strong>Sản lượng = Diện tích × Năng suất</strong> (1 tấn = 10 tạ).</p>
+        </div>
+        <div class="bg-white/90 p-3 rounded-2xl border border-banana-200">
+          <p class="font-bold text-banana-800">3. Mật độ dân số</p>
+          <p class="text-cocoa-800 mt-0.5"><strong>Dân số (người) ÷ Diện tích (km²)</strong>.</p>
+        </div>
+        <div class="bg-white/90 p-3 rounded-2xl border border-banana-200">
+          <p class="font-bold text-banana-800">4. Tỉ lệ / Tỉ trọng (%)</p>
+          <p class="text-cocoa-800 mt-0.5"><strong>(Thành phần ÷ Tổng thể) × 100</strong>.</p>
+        </div>
+        <div class="bg-white/90 p-3 rounded-2xl border border-banana-200">
+          <p class="font-bold text-banana-800">5. Tốc độ tăng trưởng (%)</p>
+          <p class="text-cocoa-800 mt-0.5"><strong>(Năm sau ÷ Năm gốc) × 100</strong>.</p>
+        </div>
+        <div class="bg-white/90 p-3 rounded-2xl border border-banana-200">
+          <p class="font-bold text-banana-800">6. Độ che phủ rừng (%)</p>
+          <p class="text-cocoa-800 mt-0.5"><strong>(Diện tích rừng ÷ Diện tích đất tự nhiên) × 100</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="questionsContainer" class="space-y-4 sm:space-y-5">
+      <!-- Rendered by JS -->
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-banana-200/80 bg-white/70 py-6 px-4 text-center">
+    <p class="text-xs sm:text-sm font-semibold text-cocoa-800">
+      Chúc bạn và hội bạn thi Địa Lí 12 điểm cao chót vót! 🍌✨
+    </p>
+    <p class="text-[11px] text-banana-800/70 mt-1">
+      Giao diện tối ưu cho iOS, Android & Máy tính • Hoạt động mượt mà trên GitHub Pages
+    </p>
+  </footer>
+
+  <!-- Data & App Logic -->
+  <script>
+    // =========================================================================
+    // DỮ LIỆU ĐỀ 1 VÀ ĐỀ 2 (ĐƯỢC SỐ HÓA TỪ 7 ẢNH ĐỀ CƯƠNG BẠN GỬI)
+    // =========================================================================
+    const RAW_DATA = {
+      1: {
+        title: "Đề 1 - Ôn tập Kiểm tra cuối HK1",
+        mcq: [
+          {
+            id: "1_m1",
+            q: "Nước ta nằm trong múi giờ thứ mấy?",
+            options: ["5.", "6.", "7.", "8."],
+            answer: 2,
+            explain: "Việt Nam nằm hoàn toàn trong múi giờ thứ 7 (theo giờ quốc tế GMT+7).",
+            tip: "Nhớ: Việt Nam ở múi giờ số 7 (GMT+7)."
+          },
+          {
+            id: "1_m2",
+            q: "Loại gió nào hoạt động quanh năm ở nước ta?",
+            options: ["Gió mùa Đông Bắc.", "Gió Tín phong.", "Gió mùa Tây Nam.", "Gió Phơn."],
+            answer: 1,
+            explain: "Vì nằm trong vùng nội chí tuyến bán cầu Bắc nên Tín phong bán cầu Bắc thổi quanh năm ở nước ta (bị gió mùa lấn át khi gió mùa mạnh).",
+            tip: "Từ khóa 'quanh năm' = Tín phong."
+          },
+          {
+            id: "1_m3",
+            q: "Đặc điểm tự nhiên nào sau đây không phải của đai ôn đới gió mùa trên núi?",
+            options: ["Quanh năm nhiệt độ cao.", "Thực vật có các loài ôn đới.", "Đất chủ yếu là đất mùn thô.", "Xuất hiện loài thú lông dày."],
+            answer: 0,
+            explain: "Đai ôn đới gió mùa trên núi (trên 2600m) có khí hậu lạnh quanh năm (nhiệt độ dưới 15°C, mùa đông xuống dưới 5°C), không phải nhiệt độ cao.",
+            tip: "Càng lên cao càng lạnh → 'nhiệt độ cao' là SAI."
+          },
+          {
+            id: "1_m4",
+            q: "Mục đích xây dựng “Sách đỏ Việt Nam” là",
+            options: [
+              "đảm bảo sử dụng lâu dài các nguồn tài nguyên sinh vật của đất nước.",
+              "bảo vệ nguồn gen động, thực vật quý hiếm khỏi nguy cơ tuyệt chủng.",
+              "lưu giữ các loài động, thực vật ở trong các viện bảo tàng thiên nhiên.",
+              "kiểm kê các loài động, thực vật ở Việt Nam có số lượng loài đa dạng."
+            ],
+            answer: 1,
+            explain: "Sách đỏ Việt Nam liệt kê các loài động, thực vật quý hiếm đang bị đe dọa để có biện pháp bảo vệ khỏi nguy cơ tuyệt chủng.",
+            tip: "Sách đỏ = Báo động đỏ → Bảo vệ loài quý hiếm khỏi tuyệt chủng."
+          },
+          {
+            id: "1_m5",
+            q: "Việt Nam có bao nhiêu dân tộc sinh sống?",
+            options: ["53.", "54.", "55.", "52."],
+            answer: 1,
+            explain: "Nước ta là quốc gia đa dân tộc với 54 dân tộc anh em cùng sinh sống.",
+            tip: "54 dân tộc (Kinh chiếm ~85%)."
+          },
+          {
+            id: "1_m6",
+            q: "Ở khu vực Đông Nam Á, nước ta có dân số đông thứ 3 đứng sau các quốc gia nào sau đây?",
+            options: ["In-đô-nê-xi-a, Thái Lan.", "Ma-lai-xi-a, Phi-lip-pin.", "In-đô-nê-xi-a, Ma-lai-xi-a.", "In-đô-nê-xi-a, Phi-lip-pin."],
+            answer: 3,
+            explain: "Thứ tự dân số đông nhất Đông Nam Á: 1. In-đô-nê-xi-a, 2. Phi-lip-pin, 3. Việt Nam.",
+            tip: "Nhớ câu: 'In-đô → Phi → Việt'."
+          },
+          {
+            id: "1_m7",
+            q: "Chất lượng nguồn lao động nước ta còn nhiều hạn chế do",
+            options: [
+              "người lao động chưa thật sự cần cù, chịu khó.",
+              "tính sáng tạo, cầu tiến người lao động khá thấp.",
+              "phần lớn người lao động không chuyên nghiệp.",
+              "đào tạo chưa gắn với thực tế và nhu cầu xã hội."
+            ],
+            answer: 3,
+            explain: "Hạn chế lớn nhất của lao động nước ta là tỉ lệ qua đào tạo còn thấp và việc đào tạo chưa gắn sát với thực tế, nhu cầu của xã hội.",
+            tip: "Lao động Việt Nam nổi tiếng cần cù, sáng tạo → chỉ hạn chế ở khâu 'đào tạo'."
+          },
+          {
+            id: "1_m8",
+            q: "Vùng nào sau đây ở nước ta có số dân đô thị nhiều nhất hiện nay?",
+            options: ["Đồng bằng sông Hồng.", "Đông Nam Bộ.", "Duyên hải Nam Trung Bộ.", "Đồng bằng sông Cửu Long."],
+            answer: 1,
+            explain: "Đông Nam Bộ là vùng có tỉ lệ dân thành thị và số dân đô thị cao nhất nước ta (nổi bật là TP.HCM, Bình Dương, Đồng Nai).",
+            tip: "Đô thị nhiều nhất / công nghiệp phát triển nhất = Đông Nam Bộ."
+          },
+          {
+            id: "1_m9",
+            q: "Yếu tố nào kinh tế xã hội nào sau đây thúc đẩy sự phát triển của ngành thủy sản ở nước ta hiện nay?",
+            options: [
+              "Chất lượng môi trường đánh bắt.",
+              "Khí hậu thuận lợi, vùng biển ấm.",
+              "Nhu cầu đa dạng của thị trường.",
+              "Hệ thống các cảng cá, cảng biển."
+            ],
+            answer: 2,
+            explain: "Nhu cầu đa dạng và ngày càng tăng của thị trường trong và ngoài nước là yếu tố kinh tế - xã hội quan trọng thúc đẩy thủy sản phát triển. (A, B là tự nhiên).",
+            tip: "Đề hỏi 'kinh tế - xã hội' thúc đẩy → chọn 'Nhu cầu thị trường'."
+          },
+          {
+            id: "1_m10",
+            q: "Ở nước ta hiện nay, vùng nào sau đây có diện tích nuôi tôm lớn nhất?",
+            options: ["Đồng bằng sông Hồng.", "Bắc Trung Bộ.", "Đồng bằng sông Cửu Long.", "Duyên hải Nam Trung Bộ."],
+            answer: 2,
+            explain: "Đồng bằng sông Cửu Long có nhiều bãi triều, rừng ngập mặn, khí hậu ấm áp quanh năm nên có diện tích và sản lượng nuôi tôm lớn nhất nước ta (đặc biệt là Cà Mau, Bạc Liêu, Sóc Trăng).",
+            tip: "Nuôi tôm / nuôi cá / trồng lúa lớn nhất = ĐBSCL."
+          },
+          {
+            id: "1_m11",
+            q: "Các cây công nghiệp lâu năm có giá trị kinh tế cao của nước ta là",
+            options: ["cà phê, cao su, mía.", "hồ tiêu, bông, chè.", "cà phê, cao su, tiêu.", "điều, chè, thuốc lá."],
+            answer: 2,
+            explain: "Cà phê, cao su, hồ tiêu đều là cây công nghiệp lâu năm có giá trị xuất khẩu cao. (Mía, bông, thuốc lá là cây hàng năm).",
+            tip: "Loại đáp án có 'mía, bông, thuốc lá' (cây hàng năm)."
+          },
+          {
+            id: "1_m12",
+            q: "Vùng nào sau đây có số lượng đàn trâu lớn nhất nước ta?",
+            options: ["Đồng bằng sông Hồng.", "Trung du và miền núi Bắc Bộ.", "Đông Nam Bộ.", "Đồng bằng sông Cửu Long."],
+            answer: 1,
+            explain: "Trung du và miền núi Bắc Bộ có mùa đông lạnh (trâu chịu rét tốt hơn bò) và nhiều đồng cỏ nên có đàn trâu lớn nhất cả nước.",
+            tip: "Trâu thích lạnh → Trung du và miền núi Bắc Bộ."
+          },
+          {
+            id: "1_m13",
+            q: "Hình thức tổ chức lãnh thổ nông nghiệp nào sau đây tập trung sản xuất một hoặc một số loại sản hàng hóa chủ yếu?",
+            options: ["Vùng kinh tế trọng điểm.", "Vùng chuyên canh.", "Trung tâm công nghiệp.", "Khu kinh tế ven biển."],
+            answer: 1,
+            explain: "Vùng chuyên canh là hình thức tổ chức lãnh thổ nông nghiệp tập trung sản xuất một hoặc một số loại nông sản hàng hóa chủ yếu.",
+            tip: "Tập trung 1 loại cây/con = Chuyên canh."
+          },
+          {
+            id: "1_m14",
+            q: "Vùng biển rộng 200 hải lí tính từ đường cơ sở là",
+            options: ["nội thủy.", "lãnh hải.", "vùng tiếp giáp lãnh hải.", "vùng đặc quyền về kinh tế."],
+            answer: 3,
+            explain: "Vùng đặc quyền về kinh tế rộng 200 hải lí tính từ đường cơ sở (bao gồm cả lãnh hải 12 hải lí và phần ngoài rộng 188 hải lí).",
+            tip: "12 hải lí = Lãnh hải | 200 hải lí = Đặc quyền kinh tế."
+          },
+          {
+            id: "1_m15",
+            q: "Đặc điểm thiên nhiên nổi bật của miền Bắc và Đông Bắc Bắc Bộ nước ta là",
+            options: [
+              "khí hậu cận xích đạo gió mùa với nền nhiệt độ cao quanh năm.",
+              "địa hình có các sơn nguyên bóc mòn và các cao nguyên badan.",
+              "địa hình cao, các dãy núi xen kẽ thung lũng sông hướng tây bắc - đông nam.",
+              "gió mùa Đông Bắc hoạt động mạnh, tạo nên mùa đông lạnh nhất ở nước ta."
+            ],
+            answer: 3,
+            explain: "Miền Bắc và Đông Bắc Bắc Bộ đón gió mùa Đông Bắc sớm và mạnh nhất nhờ các cánh cung mở ra về phía bắc/đông bắc → mùa đông lạnh nhất nước ta.",
+            tip: "Đông Bắc Bắc Bộ = Gió mùa Đông Bắc → Mùa đông lạnh nhất."
+          },
+          {
+            id: "1_m16",
+            q: "Ảnh hưởng lớn nhất của sự phân bố dân cư chưa hợp lí của nước ta là",
+            options: [
+              "khó khăn cho vấn đề giải quyết việc làm ở các vùng đông dân.",
+              "gây lãng phí tài nguyên ở các vùng thưa dân.",
+              "gia tăng các vấn đề về xã hội ở các vùng đông dân.",
+              "khai thác tài nguyên và sử dụng lao động chưa hợp lí."
+            ],
+            answer: 3,
+            explain: "Nơi đông dân (đồng bằng) thì dư lao động, thiếu tài nguyên; nơi thưa dân (miền núi) thì giàu tài nguyên, thiếu lao động → ảnh hưởng lớn nhất là khai thác tài nguyên và sử dụng lao động chưa hợp lí.",
+            tip: "Đáp án bao quát cả 'tài nguyên' và 'lao động' là chuẩn nhất."
+          },
+          {
+            id: "1_m17",
+            q: "Đặc điểm nào sau đây không đúng với xu hướng chuyển dịch cơ cấu kinh tế nước ta hiện nay?",
+            options: [
+              "Tốc độ chuyển dịch đang diễn ra rất nhanh.",
+              "Hình thành vùng động lực phát triển kinh tế.",
+              "Chuyển dịch theo hướng công nghiệp hóa, hiện đại hóa.",
+              "Kinh tế Nhà nước vẫn giữ vai trò chủ đạo."
+            ],
+            answer: 0,
+            explain: "Cơ cấu kinh tế nước ta chuyển dịch đúng hướng nhưng tốc độ chuyển dịch còn chậm, chưa đáp ứng kịp yêu cầu phát triển.",
+            tip: "Cơ cấu chuyển dịch: đúng hướng nhưng CÒN CHẬM (không phải rất nhanh)."
+          },
+          {
+            id: "1_m18",
+            q: "Thành phần kinh tế nào giữ vai trò chủ đạo trong nền kinh tế nước ta?",
+            options: ["Kinh tế tư nhân.", "Kinh tế tập thể.", "Kinh tế Nhà nước.", "Kinh tế có vốn đầu tư nước ngoài."],
+            answer: 2,
+            explain: "Trong nền kinh tế nhiều thành phần ở nước ta, kinh tế Nhà nước luôn giữ vai trò chủ đạo, định hướng và điều tiết nền kinh tế.",
+            tip: "Vai trò chủ đạo = Kinh tế Nhà nước."
+          }
+        ],
+        tf: [
+          {
+            id: "1_tf1",
+            context: "Trong những năm qua, cơ cấu kinh tế nước ta có sự chuyển dịch mạnh mẽ theo hướng công nghiệp hoá, hiện đại hoá. Ngành công nghiệp và ngành dịch vụ có tốc độ tăng trưởng cao nhất, tỉ trọng đóng góp trong cơ cấu GDP tăng lên. Tỉ trọng của ngành nông nghiệp, lâm nghiệp, thuỷ sản ngày càng giảm. Cơ cấu lao động chuyển dịch phù hợp với sự chuyển dịch cơ cấu kinh tế, chất lượng lao động tăng nhanh.",
+            items: [
+              { label: "a", text: "Cơ cấu kinh tế nước ta chuyển dịch mạnh mẽ theo hướng công nghiệp hóa, hiện đại hóa.", ans: true, explain: "Đúng trực tiếp theo đoạn thông tin." },
+              { label: "b", text: "Tỉ trọng đóng góp của ngành công nghiệp, xây dựng và ngành dịch vụ trong cơ cấu GDP ngày càng tăng.", ans: true, explain: "Đúng theo xu hướng chuyển dịch và đoạn thông tin." },
+              { label: "c", text: "Giá trị sản xuất của ngành nông nghiệp, lâm nghiệp, thủy sản ngày càng giảm.", ans: false, explain: "Sai! Tỉ trọng (%) giảm nhưng GIÁ TRỊ sản xuất (tiền/sản lượng) vẫn tăng." },
+              { label: "d", text: "Sự chuyển dịch cơ cấu kinh tế có mối quan hệ mật thiết với sự chuyển dịch cơ cấu lao động.", ans: true, explain: "Đúng! Kinh tế chuyển dịch kéo theo cơ cấu lao động chuyển dịch phù hợp." }
+            ]
+          },
+          {
+            id: "1_tf2",
+            context: "Năm 2021, dân số của Đồng bằng sông Hồng có khoảng 23,2 triệu người (chiếm 23,6% số dân cả nước), mật độ dân số cao (1 091 người/km²). Tỉ lệ dân thành thị khoảng 37,6%. Vùng có tỉ lệ lao động đã qua đào tạo cao nhất cả nước. Tỉ lệ lao động từ 15 tuổi trở lên chiếm 49,2% số dân của vùng, trong đó lao động đã qua đào tạo chiếm 37%.",
+            items: [
+              { label: "a", text: "Đồng bằng sông Hồng có số dân đông, nguồn lao động dồi dào.", ans: true, explain: "Đúng vì dân số 23,2 triệu người, chiếm 23,6% cả nước." },
+              { label: "b", text: "Dân số đông là lợi thế quan trọng nhất để phát triển kinh tế - xã hội của vùng.", ans: false, explain: "Sai! Chất lượng lao động (trình độ, tay nghề) mới là lợi thế quan trọng hơn; dân đông quá còn gây sức ép việc làm." },
+              { label: "c", text: "Đồng bằng sông Hồng có mật độ dân số cao chủ yếu là do có lịch sử khai thác lãnh thổ lâu đời.", ans: true, explain: "Đúng! Kết hợp với nông nghiệp lúa nước thâm canh và kinh tế phát triển." },
+              { label: "d", text: "Nguồn lao động dồi dào, trình độ cao là điều kiện thuận lợi để vùng phát triển đa dạng nhiều ngành kinh tế và thu hút đầu tư.", ans: true, explain: "Đúng! Đây là thế mạnh nổi bật nhất của ĐBSH." }
+            ]
+          },
+          {
+            id: "1_tf3",
+            context: "Khoa học - công nghệ được ứng dụng trong nhiều khâu sản xuất: lai tạo giống cây trồng, vật nuôi có năng suất, chất lượng cao; kĩ thuật tiên tiến được sử dụng trong canh tác, thu hoạch, chế biến và bảo quản sản phẩm, tạo ra các sản phẩm an toàn, có giá trị cao.",
+            items: [
+              { label: "a", text: "Năng suất các sản phẩm nông nghiệp của nước ta hiện nay được nâng cao do áp dụng khoa học kĩ thuật vào sản xuất.", ans: true, explain: "Đúng theo thông tin đề bài." },
+              { label: "b", text: "Đồng bằng sông Hồng có năng suất lúa và các sản phẩm nông nghiệp khác cao do trình độ thâm canh cao.", ans: true, explain: "Đúng! ĐBSH là vùng có trình độ thâm canh lúa nước cao nhất cả nước." },
+              { label: "c", text: "Các dịch vụ về giống, thú y có nhiều tiến bộ giúp tăng hiệu quả của ngành chăn nuôi.", ans: true, explain: "Đúng! Giúp hạn chế dịch bệnh, tăng chất lượng đàn vật nuôi." },
+              { label: "d", text: "Công nghiệp chế biến gắn với nông nghiệp là giải pháp bắt buộc để nâng cao hiệu quả nông nghiệp ở tất cả các vùng.", ans: false, explain: "Sai ở từ 'bắt buộc ở tất cả các vùng' (là giải pháp quan trọng, không phải bắt buộc tuyệt đối ở mọi vùng)." }
+            ]
+          },
+          {
+            id: "1_tf4",
+            context: "Cùng với sự gia tăng dân số là nhu cầu việc làm tăng. Việt Nam đang trong giai đoạn quá độ công nghiệp hóa, hiện đại hóa đất nước, sự phát triển kinh tế, đa dạng hóa các loại hình sản xuất và sự ra đời của nhiều hoạt động dịch vụ mới đã tạo thêm nhiều việc làm mỗi năm. Tuy nhiên, năm 2023 tỉ lệ thất nghiệp và thiếu việc làm vẫn còn cao. Đây là thực trạng cần phân tích để có hướng giải quyết.",
+            items: [
+              { label: "a", text: "Người thiếu việc làm là người có việc làm nhưng thực tế làm việc dưới 35 giờ/tuần, có mong muốn và sẵn sàng làm thêm giờ.", ans: true, explain: "Đúng theo định nghĩa thống kê lao động Việt Nam." },
+              { label: "b", text: "Tất cả những người mong muốn chuyển sang công việc khác có thu nhập cao hơn đều được xem là người thiếu việc làm.", ans: false, explain: "Sai! Nếu họ vẫn làm đủ/trên 35 giờ/tuần thì không phải người thiếu việc làm." },
+              { label: "c", text: "Số người thất nghiệp là những người đủ 15 tuổi trở lên trong thời gian tham chiếu không làm việc, đang tìm việc và sẵn sàng làm việc.", ans: true, explain: "Đúng theo chuẩn định nghĩa về người thất nghiệp." },
+              { label: "d", text: "Số người thất nghiệp là những người không làm việc vì được thừa hưởng khối tài sản lớn từ các đời trước trong gia đình.", ans: false, explain: "Sai! Nhóm này không tìm việc nên thuộc ngoài lực lượng lao động." }
+            ]
+          }
+        ],
+        short: [
+          {
+            id: "1_s1",
+            q: "Bảng cơ cấu dân số theo khu vực thành thị và nông thôn (Đơn vị: %): Năm 2010 (TT: 30,4 | NT: 69,6); Năm 2015 (TT: 33,5 | NT: 66,5); Năm 2021 (TT: 37,1 | NT: 62,9). Cho biết chênh lệch tỉ lệ dân số thành thị so với tỉ lệ dân số nông thôn năm 2021 (làm tròn đến hàng thập phân thứ nhất).",
+            ans: "25,8",
+            accept: ["25,8", "25.8", "-25,8", "-25.8"],
+            explain: "Chênh lệch = |Tỉ lệ thành thị − Tỉ lệ nông thôn| = |37,1 − 62,9| = 25,8 (%).",
+            tip: "Cứ thấy 'chênh lệch' là lấy Số lớn − Số nhỏ."
+          },
+          {
+            id: "1_s2",
+            q: "Năm 2021 diện tích lúa của nước ta 7,2 triệu ha, năng suất lúa là 61 tạ/ha. Hãy tính sản lượng lúa của nước ta năm 2021 là bao nhiêu triệu tấn (làm tròn đến hàng đơn vị của triệu tấn).",
+            ans: "44",
+            accept: ["44", "44,0", "44.0"],
+            explain: "Sản lượng = Diện tích × Năng suất = 7,2 × 61 = 439,2 (triệu tạ). Đổi sang triệu tấn (chia 10): 439,2 ÷ 10 = 43,92 ≈ 44 triệu tấn.",
+            tip: "Nhớ đổi: 1 tấn = 10 tạ (chia cho 10)."
+          },
+          {
+            id: "1_s3",
+            q: "Năm 2021 cơ cấu GDP theo thành phần kinh tế nước ta: Kinh tế Nhà nước 21,2%, Kinh tế ngoài Nhà nước 50,0%, Khu vực có vốn đầu tư nước ngoài 20,0%. Tính thuế sản phẩm trừ trợ cấp sản phẩm (làm tròn đến hàng thập phân thứ nhất của %).",
+            ans: "8,8",
+            accept: ["8,8", "8.8"],
+            explain: "Tổng cơ cấu luôn bằng 100%. Thuế sản phẩm trừ trợ cấp = 100% − (21,2% + 50,0% + 20,0%) = 100% − 91,2% = 8,8%.",
+            tip: "Cơ cấu GDP = 100%, thiếu thành phần nào thì lấy 100% trừ phần đã biết."
+          },
+          {
+            id: "1_s4",
+            q: "Năm 2021, diện tích của Trung du và miền núi Bắc Bộ là 95,2 nghìn km², dân số là 12,9 triệu người. Hãy tính mật độ dân số của vùng (làm tròn đến hàng đơn vị của người/km²).",
+            ans: "136",
+            accept: ["136"],
+            explain: "Đổi đơn vị: 12,9 triệu người = 12 900 000 người; 95,2 nghìn km² = 95 200 km². Mật độ = 12 900 000 ÷ 95 200 ≈ 135,5 ≈ 136 người/km².",
+            tip: "Mật độ = Dân số (người) ÷ Diện tích (km²)."
+          },
+          {
+            id: "1_s5",
+            q: "Năm 2021 sản lượng khai thác dầu thô nước ta 11,0 triệu tấn, khai thác trong nước 9,1 triệu tấn, khai thác ở nước ngoài 1,9 triệu tấn. Tỉ lệ sản lượng khai thác ở nước ngoài chiếm bao nhiêu % (làm tròn đến hàng thập phân thứ nhất)?",
+            ans: "17,3",
+            accept: ["17,3", "17.3"],
+            explain: "Tỉ lệ = (1,9 ÷ 11,0) × 100 ≈ 17,27% ≈ 17,3%.",
+            tip: "Tỉ lệ (%) = (Phần ÷ Tổng) × 100."
+          },
+          {
+            id: "1_s6",
+            q: "Sản lượng than khai thác của nước ta: Năm 2010: 44,8 triệu tấn; 2015: 41,7; 2020: 44,6; 2021: 48,3. Cho biết tốc độ tăng trưởng sản lượng khai thác than năm 2021 so với năm 2010 là bao nhiêu % (làm tròn đến hàng đơn vị)?",
+            ans: "108",
+            accept: ["108", "108%"],
+            explain: "Tốc độ tăng trưởng = (48,3 ÷ 44,8) × 100 ≈ 107,81% ≈ 108%.",
+            tip: "Tốc độ tăng trưởng = (Năm sau ÷ Năm gốc) × 100."
+          }
+        ]
+      },
+      2: {
+        title: "Đề 2 - Ôn tập Kiểm tra cuối HK1",
+        mcq: [
+          {
+            id: "2_m1",
+            q: "Vị trí nước ta không có đặc điểm nào sau đây?",
+            options: [
+              "Nằm ở khu vực Đông Nam Á.",
+              "Nằm trong vùng nội chí tuyến bán cầu Nam.",
+              "Nằm trên bán đảo Đông Dương.",
+              "Nằm trong khu vực có nhiều thiên tai."
+            ],
+            answer: 1,
+            explain: "Việt Nam nằm hoàn toàn ở bán cầu BẮC (vĩ độ từ ~8°34'B đến 23°23'B), không phải bán cầu Nam.",
+            tip: "Việt Nam ở bán cầu Bắc → thấy 'bán cầu Nam' là chọn ngay."
+          },
+          {
+            id: "2_m2",
+            q: "Do tác động của gió mùa Đông Bắc nên nửa đầu mùa đông ở miền Bắc nước ta thường có kiểu thời tiết",
+            options: ["lạnh, ẩm.", "ấm, ẩm.", "lạnh, khô.", "ấm, khô."],
+            answer: 2,
+            explain: "Nửa đầu mùa đông gió đi qua lục địa phương Bắc nên mang tính chất lạnh, khô. Nửa sau mùa đông đi qua biển nên lạnh, ẩm (có mưa phùn).",
+            tip: "Đầu đông: Lạnh KHÔ | Cuối đông: Lạnh ẨM."
+          },
+          {
+            id: "2_m3",
+            q: "Phát biểu nào sau đây không phải là đặc điểm của phần lãnh thổ phía bắc nước ta?",
+            options: [
+              "Trong năm có một mùa đông lạnh.",
+              "Thành phần loài sinh vật nhiệt đới chiếm ưu thế.",
+              "Khí hậu chia thành mùa mưa và mùa khô.",
+              "Biên độ nhiệt độ trung bình năm lớn."
+            ],
+            answer: 2,
+            explain: "Khí hậu chia thành 2 mùa mưa và khô rõ rệt là đặc điểm của phần lãnh thổ PHÍA NAM (cận xích đạo gió mùa).",
+            tip: "Phía Bắc: lạnh / biên độ nhiệt lớn. Phía Nam: mưa - khô."
+          },
+          {
+            id: "2_m4",
+            q: "Nguyên nhân chủ yếu dẫn đến suy giảm tài nguyên sinh vật ở nước ta là do?",
+            options: ["khai thác quá mức.", "cháy rừng.", "chiến tranh.", "Di dân."],
+            answer: 0,
+            explain: "Nguyên nhân chủ yếu nhất làm suy giảm tài nguyên sinh vật là hoạt động khai thác quá mức của con người.",
+            tip: "Suy giảm sinh vật = Khai thác quá mức."
+          },
+          {
+            id: "2_m5",
+            q: "Phát biểu nào sau đây không đúng về đặc điểm dân số nước ta hiện nay?",
+            options: [
+              "Dân tộc Kinh chiếm tỉ lệ lớn nhất.",
+              "Tỉ lệ gia tăng dân số tăng nhanh.",
+              "Tỉ lệ dân thành thị tăng lên trong tổng dân số.",
+              "Mất cân bằng giới tính diễn ra ở lứa tuổi sơ sinh."
+            ],
+            answer: 1,
+            explain: "Hiện nay tỉ lệ gia tăng dân số nước ta đang có xu hướng GIẢM (nhưng quy mô dân số vẫn tăng do quy mô lớn).",
+            tip: "Tỉ lệ gia tăng dân số hiện nay là GIẢM, không phải tăng nhanh."
+          },
+          {
+            id: "2_m6",
+            q: "Sử dụng lao động trong các ngành kinh tế của nước ta đang có sự chuyển dịch theo hướng",
+            options: [
+              "Giảm tỉ trọng lao động ở khu vực công nghiệp, xây dựng và dịch vụ.",
+              "Giảm tỉ trọng lao động ở khu vực nông nghiệp, lâm nghiệp và thủy sản.",
+              "Tăng tỉ trọng lao động ở khu vực Nhà nước và ngoài Nhà nước.",
+              "Tăng tỉ trọng lao động ở khu vực có vốn đầu tư nước ngoài."
+            ],
+            answer: 1,
+            explain: "Theo hướng CNH-HĐH, tỉ trọng lao động trong nông - lâm - ngư nghiệp giảm, tăng dần ở công nghiệp và dịch vụ.",
+            tip: "Chuyển dịch tích cực: Giảm nông nghiệp, tăng CN & DV."
+          },
+          {
+            id: "2_m7",
+            q: "Phát biểu nào sau đây không đúng với đặc điểm đô thị hóa ở nước ta?",
+            options: [
+              "Phân bố đô thị đều theo vùng lãnh thổ.",
+              "Tỉ lệ dân thành thị và số dân thành thị tăng.",
+              "Đô thị hóa đang diễn ra trên khắp cả nước.",
+              "Lối sống thành thị ngày càng phổ biến."
+            ],
+            answer: 0,
+            explain: "Phân bố đô thị nước ta CHƯA ĐỀU (tập trung dày ở đồng bằng, ven biển; thưa ở miền núi).",
+            tip: "Thấy từ 'đều' trong phân bố dân cư/đô thị Việt Nam thường là SAI."
+          },
+          {
+            id: "2_m8",
+            q: "Đặc điểm nào sau đây không đúng với nguồn lao động nước ta?",
+            options: [
+              "Người lao động nước ta sáng tạo.",
+              "Phần lớn lao động có trình độ cao.",
+              "Chất lượng lao động ngày càng tăng.",
+              "Tỉ lệ lao động đã qua đào tạo tăng."
+            ],
+            answer: 1,
+            explain: "Phần lớn lao động nước ta hiện nay có trình độ chưa cao (tỉ lệ chưa qua đào tạo vẫn còn chiếm đa số).",
+            tip: "Lao động ta: cần cù, sáng tạo, chất lượng ĐANG tăng (chưa phải phần lớn trình độ cao)."
+          },
+          {
+            id: "2_m9",
+            q: "Phát biểu nào sau đây đúng về sự chuyển dịch cơ cấu nông nghiệp?",
+            options: [
+              "Giảm tỉ trọng ngành trồng trọt.",
+              "Giảm tỉ trọng ngành chăn nuôi.",
+              "Giảm tỉ trọng dịch vụ nông nghiệp.",
+              "Giảm tỉ trọng cây công nghiệp."
+            ],
+            answer: 0,
+            explain: "Cơ cấu nông nghiệp nước ta chuyển dịch theo hướng giảm tỉ trọng trồng trọt, tăng tỉ trọng chăn nuôi và dịch vụ nông nghiệp.",
+            tip: "Nông nghiệp hiện đại: Giảm trồng trọt, tăng chăn nuôi & dịch vụ."
+          },
+          {
+            id: "2_m10",
+            q: "Sản lượng lúa của nước ta có xu hướng tăng, chủ yếu do?",
+            options: [
+              "đẩy mạnh thâm canh.",
+              "tăng diện tích canh tác.",
+              "đẩy mạnh xen canh.",
+              "đẩy mạnh khai hoang."
+            ],
+            answer: 0,
+            explain: "Diện tích đất trồng lúa không thể mở rộng thêm nhiều (thậm chí giảm nhẹ do đô thị hóa), nên sản lượng tăng chủ yếu nhờ đẩy mạnh thâm canh tăng năng suất.",
+            tip: "Lúa tăng sản lượng chủ yếu nhờ 'thâm canh' / tăng năng suất."
+          },
+          {
+            id: "2_m11",
+            q: "Phát biểu nào sau đây không đúng về tình hình phát triển và phân bố ngành thủy sản?",
+            options: [
+              "Giá trị sản xuất liên tục tăng.",
+              "Nuôi trồng thủy sản chiếm tỉ trọng cao.",
+              "Sản lượng khai thác thủy sản tăng.",
+              "Đẩy mạnh hoạt động đánh bắt ven bờ."
+            ],
+            answer: 3,
+            explain: "Hiện nay nước ta đang đẩy mạnh đánh bắt XA BỜ để bảo vệ nguồn lợi thủy sản ven bờ và khẳng định chủ quyền biển đảo.",
+            tip: "Thủy sản hiện nay: đẩy mạnh XA BỜ (không phải ven bờ)."
+          },
+          {
+            id: "2_m12",
+            q: "Điều kiện tự nhiên thuận lợi cho hoạt động đánh bắt hải sản của nước ta là?",
+            options: [
+              "nhu cầu thị trường thế giới ngày càng lớn.",
+              "mạng lưới sông ngòi, kênh rạch dày đặc.",
+              "vùng biển rộng, nhiều ngư trường lớn.",
+              "lao động có nhiều kinh nghiệm đánh bắt."
+            ],
+            answer: 2,
+            explain: "Đề hỏi điều kiện TỰ NHIÊN cho ĐÁNH BẮT HẢI SẢN → vùng biển rộng, nhiều ngư trường lớn (4 ngư trường trọng điểm).",
+            tip: "Đánh bắt hải sản = Vùng biển rộng, nhiều ngư trường."
+          },
+          {
+            id: "2_m13",
+            q: "Hoạt động lâm nghiệp của nước ta bao gồm?",
+            options: [
+              "trồng rừng, khoanh nuôi và bảo vệ rừng.",
+              "lâm sinh, khai thác, chế biến gỗ và lâm sản.",
+              "trồng rừng, khai thác chế biến gỗ và lâm sản.",
+              "lâm sinh, xây dựng các vườn quốc gia."
+            ],
+            answer: 1,
+            explain: "Ngành lâm nghiệp bao gồm đầy đủ 2 mảng lớn: lâm sinh (trồng, khoanh nuôi, bảo vệ rừng) và khai thác, chế biến gỗ và lâm sản.",
+            tip: "Đáp án đủ cả 'lâm sinh + khai thác, chế biến'."
+          },
+          {
+            id: "2_m14",
+            q: "Đặc điểm nổi bật của địa hình miền Bắc và Đông Bắc Bắc Bộ là",
+            options: [
+              "chủ yếu núi cao, đồng bằng mở rộng.",
+              "các dãy núi chủ yếu có hướng Tây Bắc - Đông Nam.",
+              "chủ yếu núi thấp, đồng bằng mở rộng.",
+              "chủ yếu là núi cao, địa hình ven biển đa dạng."
+            ],
+            answer: 2,
+            explain: "Miền Bắc và Đông Bắc Bắc Bộ có địa hình chủ yếu là đồi núi thấp (hướng vòng cung) và đồng bằng Bắc Bộ mở rộng.",
+            tip: "Đông Bắc Bắc Bộ: Đồi núi thấp, hướng vòng cung."
+          },
+          {
+            id: "2_m15",
+            q: "Quá trình hoang mạc hóa ở nước ta diễn ra chủ yếu ở",
+            options: ["Đồng bằng sông Hồng.", "vùng Bắc Trung Bộ.", "Duyên hải Nam Trung Bộ và Tây Nguyên.", "Đông Nam Bộ."],
+            answer: 2,
+            explain: "Duyên hải Nam Trung Bộ (đặc biệt Ninh Thuận, Bình Thuận) và Tây Nguyên có mùa khô kéo dài, lượng mưa ít nên dễ xảy ra hoang mạc hóa.",
+            tip: "Hoang mạc hóa / khô hạn nhất = Nam Trung Bộ & Tây Nguyên."
+          },
+          {
+            id: "2_m16",
+            q: "Một vùng có lao động trẻ muốn làm việc ở nước ngoài. Giải pháp phù hợp là",
+            options: [
+              "bỏ qua đào tạo ngoại ngữ.",
+              "tư vấn và đào tạo theo chương trình hợp pháp.",
+              "chỉ tuyển người chưa có nghề.",
+              "hạn chế thông tin hợp đồng."
+            ],
+            answer: 1,
+            explain: "Giải pháp đúng đắn, an toàn và hiệu quả là tư vấn, đào tạo nghề và ngoại ngữ theo chương trình xuất khẩu lao động hợp pháp.",
+            tip: "Chọn đáp án tích cực, bài bản: 'tư vấn và đào tạo hợp pháp'."
+          },
+          {
+            id: "2_m17",
+            q: "Cơ cấu kinh tế nước ta hiện nay đang chuyển dịch theo hướng",
+            options: [
+              "công nghiệp hóa, hiện đại hóa.",
+              "hiện đại hóa, tin học hóa.",
+              "ứng dụng khoa học - công nghệ cao.",
+              "tăng cường mạnh mẽ liên kết quốc tế."
+            ],
+            answer: 0,
+            explain: "Hướng chuyển dịch cơ bản và tổng quát nhất của cơ cấu kinh tế nước ta là công nghiệp hóa, hiện đại hóa.",
+            tip: "Từ khóa chuẩn SGK: 'công nghiệp hóa, hiện đại hóa'."
+          },
+          {
+            id: "2_m18",
+            q: "Để phát huy vai trò kinh tế Nhà nước trong nền kinh tế, cần ưu tiên",
+            options: [
+              "đầu tư dàn trải mọi lĩnh vực.",
+              "thay thế mọi doanh nghiệp tư nhân.",
+              "nâng hiệu quả hoạt động ở lĩnh vực then chốt.",
+              "giảm quản lí vốn công."
+            ],
+            answer: 2,
+            explain: "Kinh tế Nhà nước cần tập trung vào các lĩnh vực then chốt, thiết yếu của nền kinh tế và nâng cao hiệu quả hoạt động.",
+            tip: "Chủ đạo không phải làm tất cả, mà tập trung 'lĩnh vực then chốt'."
+          }
+        ],
+        tf: [
+          {
+            id: "2_tf1",
+            context: "Năm 2023, sản lượng lương thực có hạt đạt 47,9 triệu tấn, tăng 0,8 triệu tấn so với năm trước, trong đó sản lượng lúa đạt 43,5 triệu tấn tăng 795 nghìn tấn. Lúa đông xuân đạt 20,2 triệu tấn; lúa hè thu đạt 11 triệu tấn; lúa thu đông đạt 4 triệu tấn; lúa mùa ước đạt 8,23 triệu tấn. Việc đưa vào sản xuất các giống lúa chịu mặn cho vùng ven biển, ứng dụng quy trình “1 phải 5 giảm” giúp tăng năng suất và thu nhập cho nông dân.",
+            items: [
+              { label: "a", text: "Lúa là cây trồng chính trong sản xuất lương thực.", ans: true, explain: "Đúng vì lúa đạt 43,5 / 47,9 triệu tấn (chiếm hơn 90%)." },
+              { label: "b", text: "Sản lượng lúa thu đông chiếm tỉ trọng cao nhất.", ans: false, explain: "Sai! Lúa đông xuân (20,2 triệu tấn) cao nhất, thu đông (4 triệu tấn) thấp nhất." },
+              { label: "c", text: "Nhân tố chủ yếu dẫn đến sự phân hóa mùa vụ của nền nông nghiệp nước ta là khí hậu.", ans: true, explain: "Đúng! Khí hậu nhiệt đới ẩm gió mùa phân hóa theo mùa tạo nên các vụ lúa." },
+              { label: "d", text: "Năng suất và sản lượng lúa tăng do nước ta đẩy mạnh thâm canh và chuyên môn hóa.", ans: true, explain: "Đúng theo thông tin bài đọc." }
+            ]
+          },
+          {
+            id: "2_tf2",
+            context: "Tổng số dân, dân thành thị và dân nông thôn của Đồng bằng sông Hồng (Nghìn người): 2010 (Tổng: 19897,81 | TT: 6022,08 | NT: 13875,73); 2015 (Tổng: 21368,4 | TT: 7254,2 | NT: 14114,1); 2021 (Tổng: 23223,1 | TT: 8729,69 | NT: 14493,38).",
+            items: [
+              { label: "a", text: "Tổng số dân của Đồng bằng sông Hồng giai đoạn 2010-2021 tăng liên tục qua các năm.", ans: true, explain: "Đúng: 19897,81 → 21368,4 → 23223,1 nghìn người." },
+              { label: "b", text: "Số dân nông thôn tăng nhanh hơn số dân thành thị giai đoạn 2010-2021.", ans: false, explain: "Sai! Thành thị tăng +2707,61 nghìn (tăng ~45%), nông thôn chỉ tăng +617,65 nghìn (~4,5%)." },
+              { label: "c", text: "Tỉ lệ dân nông thôn tăng liên tục giai đoạn 2010-2021.", ans: false, explain: "Sai! Số dân tăng nhưng TỈ LỆ dân nông thôn giảm (từ ~69,7% xuống ~62,4%)." },
+              { label: "d", text: "Tỉ lệ dân thành thị tăng do quá trình đô thị hóa và công nghiệp hóa.", ans: true, explain: "Đúng! Đây là nguyên nhân chính làm tăng tỉ lệ dân thành thị." }
+            ]
+          },
+          {
+            id: "2_tf3",
+            context: "Cơ cấu GDP phân theo ngành kinh tế của nước ta (Đơn vị: %): Nông-lâm-ngư (2010: 15,4 | 2015: 14,5 | 2021: 12,6); Công nghiệp-XD (33,0 | 34,3 | 37,5); Dịch vụ (40,6 | 42,2 | 41,2); Thuế SP trừ trợ cấp (11,0 | 9,0 | 8,7).",
+            items: [
+              { label: "a", text: "Tỉ trọng nông nghiệp, lâm nghiệp, thủy sản của nước ta cao nhất và tăng liên tục giai đoạn 2010-2021.", ans: false, explain: "Sai hoàn toàn! Ngành này thấp nhất (chỉ sau thuế) và giảm liên tục." },
+              { label: "b", text: "Tỉ trọng dịch vụ của nước ta cao nhất và tăng liên tục giai đoạn 2010-2021.", ans: false, explain: "Sai ở từ 'tăng liên tục'! Năm 2015 là 42,2%, đến 2021 giảm nhẹ xuống 41,2%." },
+              { label: "c", text: "Tỉ trọng công nghiệp và xây dựng tăng gấp 2,5 lần tỉ trọng ngành dịch vụ.", ans: false, explain: "Sai! CN-XD tăng 4,5%, dịch vụ tăng 0,6% (tỉ trọng CN-XD cũng nhỏ hơn dịch vụ)." },
+              { label: "d", text: "Biểu đồ tròn là dạng biểu đồ thích hợp nhất thể hiện cơ cấu GDP phân theo ngành kinh tế của nước ta giai đoạn 2010-2021.", ans: true, explain: "Đúng! Thể hiện cơ cấu cho 2–3 mốc năm thì biểu đồ tròn (hoặc miền nếu >3 năm) là thích hợp nhất." }
+            ]
+          },
+          {
+            id: "2_tf4",
+            context: "Báo cáo Tình hình dân số, lao động và việc làm cho thấy tỷ số giới tính khi sinh của Việt Nam ở mức cao (năm 2022 là 113,7 bé trai / 100 bé gái). Mất cân bằng giới tính tác động xấu tới cấu trúc dân số tương lai. Mức sinh trung bình hiện tại là 1,96 con và có xu hướng tiếp tục tăng?",
+            items: [
+              { label: "a", text: "Mất cân bằng giới tính tác động xấu tới cấu trúc dân số tương lai và dư thừa nữ giới.", ans: false, explain: "Sai! Bé trai nhiều hơn nên sẽ dư thừa NAM giới." },
+              { label: "b", text: "Mất cân bằng giới tính tác động xấu tới cấu trúc dân số tương lai và dư thừa nam giới.", ans: true, explain: "Đúng! 113,7 bé trai / 100 bé gái." },
+              { label: "c", text: "Thiếu phụ nữ tạo áp lực kết hôn sớm với trẻ em gái, dễ dẫn tới bỏ học để lập gia đình và gia tăng buôn bán phụ nữ.", ans: true, explain: "Đúng! Đây là hệ lụy xã hội nghiêm trọng của mất cân bằng giới tính." },
+              { label: "d", text: "Mức sinh trung bình của phụ nữ Việt Nam hiện tại là 1,96 con và những năm tới sẽ tiếp tục tăng.", ans: false, explain: "Sai! Mức sinh có xu hướng GIẢM xuống dưới mức sinh thay thế." }
+            ]
+          }
+        ],
+        short: [
+          {
+            id: "2_s1",
+            q: "Biết tổng số dân của Việt Nam là 98,5 triệu người, tỉ lệ nhóm tuổi từ 0-14 tuổi chiếm 24,1% (năm 2021). Hãy cho biết số dân trong độ tuổi từ 0-14 tuổi là bao nhiêu triệu người (làm tròn đến chữ số thập phân thứ nhất).",
+            ans: "23,7",
+            accept: ["23,7", "23.7"],
+            explain: "Số dân 0-14 tuổi = 98,5 × 24,1% = 23,7385 ≈ 23,7 triệu người.",
+            tip: "Thành phần = Tổng thể × Tỉ lệ (%)."
+          },
+          {
+            id: "2_s2",
+            q: "Biết diện tích gieo trồng lúa nước ta là 7,2 triệu ha, sản lượng lúa là 43,9 triệu tấn (năm 2021). Hãy cho biết năng suất lúa là bao nhiêu tạ/ha (làm tròn đến chữ số thập phân thứ nhất).",
+            ans: "61,0",
+            accept: ["61", "61,0", "61.0"],
+            explain: "Năng suất = (Sản lượng ÷ Diện tích) = (43,9 ÷ 7,2) = 6,097 tấn/ha. Đổi sang tạ/ha (×10) = 60,97 ≈ 61,0 tạ/ha.",
+            tip: "Đổi từ tấn sang tạ thì nhân thêm 10."
+          },
+          {
+            id: "2_s3",
+            q: "Biết tổng giá trị sản xuất nông nghiệp nước ta là 1502,2 nghìn tỉ đồng, tỉ trọng dịch vụ nông nghiệp chiếm 4,5% (năm 2021). Hãy cho biết giá trị dịch vụ nông nghiệp là bao nhiêu nghìn tỉ đồng (làm tròn đến chữ số thập phân thứ nhất).",
+            ans: "67,6",
+            accept: ["67,6", "67.6"],
+            explain: "Giá trị = 1502,2 × 4,5% = 67,599 ≈ 67,6 nghìn tỉ đồng.",
+            tip: "Lấy tổng × phần trăm."
+          },
+          {
+            id: "2_s4",
+            q: "Sản lượng thủy sản ướp đông (nghìn tấn): Năm 2010: 1278,3; 2015: 1666,0; 2020: 2194,1; 2021: 2070,4. Cho biết từ năm 2010 đến năm 2021, sản lượng tăng bao nhiêu lần (làm tròn đến chữ số thập phân thứ hai).",
+            ans: "1,62",
+            accept: ["1,62", "1.62"],
+            explain: "Số lần tăng = 2070,4 ÷ 1278,3 ≈ 1,6196 ≈ 1,62 lần.",
+            tip: "Tăng bao nhiêu lần = Năm sau ÷ Năm trước."
+          },
+          {
+            id: "2_s5",
+            q: "Biết số dân của Bắc Trung Bộ là 9,4 triệu người, tỉ lệ dân số thành thị chiếm 40,7%. Hãy cho biết số dân thành thị là bao nhiêu triệu người (làm tròn đến chữ số thập phân thứ hai).",
+            ans: "3,83",
+            accept: ["3,83", "3.83"],
+            explain: "Số dân thành thị = 9,4 × 40,7% = 3,8258 ≈ 3,83 triệu người.",
+            tip: "9,4 × 40,7 ÷ 100 = 3,8258."
+          },
+          {
+            id: "2_s6",
+            q: "Biết tổng diện tích đất của Việt Nam là khoảng 331 nghìn km², tổng diện tích rừng là 14,7 triệu ha (năm 2021). Hãy cho biết độ che phủ rừng là bao nhiêu % (làm tròn đến chữ số thập phân thứ nhất).",
+            ans: "44,4",
+            accept: ["44,4", "44.4"],
+            explain: "Đổi đơn vị: 331 nghìn km² = 33,1 triệu ha. Độ che phủ rừng = (14,7 ÷ 33,1) × 100 ≈ 44,41% ≈ 44,4%.",
+            tip: "Nhớ đổi: 1 km² = 100 ha (331 nghìn km² = 33,1 triệu ha)."
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG (STATE)
+    // =========================================================================
+    let currentExam = 1;
+    let currentPart = 'all';
+    let shuffledExams = {
+      1: cloneExam(RAW_DATA[1]),
+      2: cloneExam(RAW_DATA[2])
+    };
+    // Lưu trạng thái trả lời của người dùng
+    let userAnswers = {
+      1: { mcq: {}, tf: {}, short: {} },
+      2: { mcq: {}, tf: {}, short: {} }
+    };
+
+    function cloneExam(exam) {
+      return {
+        title: exam.title,
+        mcq: exam.mcq.map(q => ({
+          ...q,
+          options: q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }))
+        })),
+        tf: exam.tf.map(q => ({
+          ...q,
+          items: q.items.map(it => ({ ...it }))
+        })),
+        short: exam.short.map(q => ({ ...q }))
+      };
+    }
+
+    function fisherYatesShuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // =========================================================================
+    // ĐẢO ĐỀ (CHỈ ĐẢO TRONG 1 ĐỀ, KHÔNG TRỘN 2 ĐỀ)
+    // =========================================================================
+    function shuffleCurrentExam() {
+      const exam = shuffledExams[currentExam];
+      // Đảo thứ tự câu hỏi và đảo vị trí A/B/C/D nhưng vẫn giữ đúng isCorrect
+      exam.mcq = fisherYatesShuffle(exam.mcq).map(q => ({
+        ...q,
+        options: fisherYatesShuffle(q.options)
+      }));
+      exam.tf = fisherYatesShuffle(exam.tf);
+      exam.short = fisherYatesShuffle(exam.short);
+
+      // Xóa đáp án cũ của đề này để làm mới
+      userAnswers[currentExam] = { mcq: {}, tf: {}, short: {} };
+
+      renderQuestions();
+      updateScore();
+      showToast(`Đã đảo xong Đề ${currentExam}! (Thứ tự câu & vị trí A/B/C/D đã đổi mới)`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetCurrentExam() {
+      shuffledExams[currentExam] = cloneExam(RAW_DATA[currentExam]);
+      userAnswers[currentExam] = { mcq: {}, tf: {}, short: {} };
+      renderQuestions();
+      updateScore();
+      showToast(`Đã làm mới lại Đề ${currentExam} về thứ tự gốc.`);
+    }
+
+    function switchExam(num) {
+      currentExam = num;
+      document.getElementById('tabExam1').className = num === 1
+        ? "px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-cocoa-900 shadow-sm cursor-pointer"
+        : "px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition text-banana-800 hover:text-cocoa-900 cursor-pointer";
+      document.getElementById('tabExam2').className = num === 2
+        ? "px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-cocoa-900 shadow-sm cursor-pointer"
+        : "px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition text-banana-800 hover:text-cocoa-900 cursor-pointer";
+      renderQuestions();
+      updateScore();
+    }
+
+    function filterPart(part) {
+      currentPart = part;
+      document.querySelectorAll('.part-pill').forEach(btn => {
+        btn.className = "part-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-banana-200 text-cocoa-800 hover:bg-banana-50 cursor-pointer";
+      });
+      const active = document.getElementById(`filter-${part}`);
+      if (active) {
+        active.className = "part-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-cocoa-900 text-banana-300 shadow-sm cursor-pointer";
+      }
+      renderQuestions();
+    }
+
+    function toggleCheatSheet() {
+      const body = document.getElementById('cheatSheetBody');
+      const chev = document.getElementById('cheatChevron');
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      chev.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      banner.classList.remove('hidden');
+      setTimeout(() => banner.classList.add('hidden'), 3500);
+    }
+
+    // =========================================================================
+    // XỬ LÝ CHỌN ĐÁP ÁN & TÍNH ĐIỂM
+    // =========================================================================
+    function selectMcq(qId, optIdx) {
+      if (userAnswers[currentExam].mcq[qId] !== undefined) return; // đã chọn rồi
+      userAnswers[currentExam].mcq[qId] = optIdx;
+      renderQuestions();
+      updateScore();
+    }
+
+    function selectTf(qId, itemIdx, val) {
+      if (!userAnswers[currentExam].tf[qId]) userAnswers[currentExam].tf[qId] = {};
+      if (userAnswers[currentExam].tf[qId][itemIdx] !== undefined) return;
+      userAnswers[currentExam].tf[qId][itemIdx] = val;
+      renderQuestions();
+      updateScore();
+    }
+
+    function submitShort(qId) {
+      const input = document.getElementById(`input_${qId}`);
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) {
+        showToast("Bạn hãy nhập kết quả trước khi kiểm tra nhé!");
+        return;
+      }
+      userAnswers[currentExam].short[qId] = val;
+      renderQuestions();
+      updateScore();
+    }
+
+    function normalizeAnswer(str) {
+      return String(str).trim().replace(/\s+/g, '').replace('.', ',').replace('%', '');
+    }
+
+    function updateScore() {
+      const exam = shuffledExams[currentExam];
+      const ans = userAnswers[currentExam];
+      let correct = 0;
+      let totalAnswered = 0;
+      const totalItems = exam.mcq.length + exam.tf.reduce((acc, q) => acc + q.items.length, 0) + exam.short.length;
+
+      exam.mcq.forEach(q => {
+        if (ans.mcq[q.id] !== undefined) {
+          totalAnswered++;
+          if (q.options[ans.mcq[q.id]]?.isCorrect) correct++;
+        }
+      });
+
+      exam.tf.forEach(q => {
+        const tfAns = ans.tf[q.id] || {};
+        q.items.forEach((it, idx) => {
+          if (tfAns[idx] !== undefined) {
+            totalAnswered++;
+            if (tfAns[idx] === it.ans) correct++;
+          }
+        });
+      });
+
+      exam.short.forEach(q => {
+        if (ans.short[q.id] !== undefined) {
+          totalAnswered++;
+          const userVal = normalizeAnswer(ans.short[q.id]);
+          const accepted = q.accept.map(normalizeAnswer);
+          if (accepted.includes(userVal)) correct++;
+        }
+      });
+
+      document.getElementById('scoreDisplay').textContent = `${correct}/${totalAnswered}`;
+      document.getElementById('scoreDisplayMobile').textContent = `${correct}/${totalAnswered}`;
+      const pct = totalItems > 0 ? Math.round((totalAnswered / totalItems) * 100) : 0;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // RENDER GIAO DIỆN CÂU HỎI
+    // =========================================================================
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const exam = shuffledExams[currentExam];
+      const ans = userAnswers[currentExam];
+      const letters = ['A', 'B', 'C', 'D'];
+      let html = '';
+
+      // --- PHẦN I: TRẮC NGHIỆM ---
+      if (currentPart === 'all' || currentPart === 'mcq') {
+        html += `
+          <div class="flex items-center gap-2 pt-1">
+            <span class="bg-banana-400 text-cocoa-900 font-display font-extrabold text-xs px-3 py-1 rounded-full">PHẦN I</span>
+            <h2 class="font-display font-bold text-base sm:text-lg text-cocoa-900">Trắc nghiệm nhiều lựa chọn (${exam.mcq.length} câu)</h2>
+          </div>
+        `;
+        exam.mcq.forEach((q, idx) => {
+          const picked = ans.mcq[q.id];
+          const isAnswered = picked !== undefined;
+          const isRight = isAnswered && q.options[picked]?.isCorrect;
+
+          html += `
+            <article class="bg-white rounded-3xl p-4 sm:p-5 border border-banana-200/80 shadow-card fade-in">
+              <div class="flex items-start gap-2.5 mb-3.5">
+                <span class="shrink-0 bg-banana-100 text-banana-800 border border-banana-300 font-extrabold text-xs px-2.5 py-1 rounded-xl">
+                  Câu ${idx + 1}
+                </span>
+                <p class="font-semibold text-sm sm:text-base text-cocoa-900 leading-snug">${q.q}</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${q.options.map((opt, oIdx) => {
+                  let style = "bg-banana-50/70 hover:bg-banana-100 border-banana-200 text-cocoa-900";
+                  let badge = "bg-white text-banana-800 border-banana-300";
+                  if (isAnswered) {
+                    if (opt.isCorrect) {
+                      style = "bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold";
+                      badge = "bg-emerald-500 text-white border-emerald-500";
+                    } else if (oIdx === picked && !opt.isCorrect) {
+                      style = "bg-rose-50 border-rose-400 text-rose-950";
+                      badge = "bg-rose-500 text-white border-rose-500";
+                    } else {
+                      style = "bg-gray-50 border-gray-200 text-gray-500 opacity-70";
+                      badge = "bg-gray-100 text-gray-400 border-gray-200";
+                    }
+                  }
+                  return `
+                    <button onclick="selectMcq('${q.id}', ${oIdx})" ${isAnswered ? 'disabled' : ''}
+                      class="option-btn flex items-start gap-2.5 text-left p-3 rounded-2xl border ${style} ${!isAnswered ? 'cursor-pointer' : 'cursor-default'}">
+                      <span class="shrink-0 w-6 h-6 rounded-lg border text-xs font-extrabold flex items-center justify-center ${badge}">
+                        ${letters[oIdx]}
+                      </span>
+                      <span class="text-xs sm:text-sm leading-snug">${opt.text}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${isAnswered ? `
+                <div class="mt-4 p-3.5 rounded-2xl border ${isRight ? 'bg-emerald-50/80 border-emerald-200' : 'bg-amber-50/90 border-amber-200'} fade-in">
+                  <p class="text-xs sm:text-sm font-bold ${isRight ? 'text-emerald-700' : 'text-rose-600'} mb-1">
+                    ${isRight ? '🎉 Chính xác! Quá đỉnh luôn!' : '😅 Chưa đúng rồi, xem giải thích nhé:'}
+                  </p>
+                  <p class="text-xs sm:text-sm text-cocoa-800 leading-relaxed">
+                    <strong>Giải thích:</strong> ${q.explain}
+                  </p>
+                  <p class="text-xs text-banana-800 bg-banana-100/90 border border-banana-300/60 px-2.5 py-1.5 rounded-xl mt-2 inline-block">
+                    <strong>🍌 Mẹo nhớ:</strong> ${q.tip}
+                  </p>
+                </div>
+              ` : ''}
+            </article>
+          `;
+        });
+      }
+
+      // --- PHẦN II: ĐÚNG / SAI ---
+      if (currentPart === 'all' || currentPart === 'tf') {
+        html += `
+          <div class="flex items-center gap-2 pt-4">
+            <span class="bg-banana-400 text-cocoa-900 font-display font-extrabold text-xs px-3 py-1 rounded-full">PHẦN II</span>
+            <h2 class="font-display font-bold text-base sm:text-lg text-cocoa-900">Trắc nghiệm Đúng / Sai (${exam.tf.length} câu)</h2>
+          </div>
+        `;
+        exam.tf.forEach((q, idx) => {
+          const tfAns = ans.tf[q.id] || {};
+          html += `
+            <article class="bg-white rounded-3xl p-4 sm:p-5 border border-banana-200/80 shadow-card fade-in">
+              <div class="mb-3">
+                <span class="inline-block bg-banana-100 text-banana-800 border border-banana-300 font-extrabold text-xs px-2.5 py-1 rounded-xl mb-2">
+                  Câu ${idx + 1} (Đọc thông tin)
+                </span>
+                <p class="text-xs sm:text-sm text-cocoa-800 bg-banana-50/90 border border-banana-200/80 p-3.5 rounded-2xl leading-relaxed">
+                  ${q.context}
+                </p>
+              </div>
+              <div class="space-y-2.5">
+                ${q.items.map((it, iIdx) => {
+                  const picked = tfAns[iIdx];
+                  const isAnswered = picked !== undefined;
+                  const isRight = isAnswered && picked === it.ans;
+                  return `
+                    <div class="p-3 rounded-2xl border border-banana-200/70 bg-white">
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <p class="text-xs sm:text-sm text-cocoa-900 leading-snug">
+                          <strong class="text-banana-800">${it.label})</strong> ${it.text}
+                        </p>
+                        <div class="flex items-center gap-2 shrink-0">
+                          <button onclick="selectTf('${q.id}', ${iIdx}, true)" ${isAnswered ? 'disabled' : ''}
+                            class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
+                              isAnswered && it.ans === true ? 'bg-emerald-500 text-white border-emerald-500'
+                              : isAnswered && picked === true && !it.ans ? 'bg-rose-500 text-white border-rose-500'
+                              : 'bg-banana-50 hover:bg-banana-100 text-cocoa-900 border-banana-200 cursor-pointer'
+                            }">
+                            Đúng
+                          </button>
+                          <button onclick="selectTf('${q.id}', ${iIdx}, false)" ${isAnswered ? 'disabled' : ''}
+                            class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
+                              isAnswered && it.ans === false ? 'bg-emerald-500 text-white border-emerald-500'
+                              : isAnswered && picked === false && it.ans ? 'bg-rose-500 text-white border-rose-500'
+                              : 'bg-banana-50 hover:bg-banana-100 text-cocoa-900 border-banana-200 cursor-pointer'
+                            }">
+                            Sai
+                          </button>
+                        </div>
+                      </div>
+                      ${isAnswered ? `
+                        <p class="mt-2 text-xs ${isRight ? 'text-emerald-700' : 'text-rose-600'} bg-banana-50/70 px-3 py-2 rounded-xl border border-banana-100">
+                          <strong>${isRight ? '✓ Chính xác!' : `✗ Đáp án đúng: ${it.ans ? 'Đúng' : 'Sai'}.`}</strong> ${it.explain}
+                        </p>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </article>
+          `;
+        });
+      }
+
+      // --- PHẦN III: TRẢ LỜI NGẮN ---
+      if (currentPart === 'all' || currentPart === 'short') {
+        html += `
+          <div class="flex items-center gap-2 pt-4">
+            <span class="bg-banana-400 text-cocoa-900 font-display font-extrabold text-xs px-3 py-1 rounded-full">PHẦN III</span>
+            <h2 class="font-display font-bold text-base sm:text-lg text-cocoa-900">Trả lời ngắn - Tính toán (${exam.short.length} câu)</h2>
+          </div>
+        `;
+        exam.short.forEach((q, idx) => {
+          const userVal = ans.short[q.id];
+          const isAnswered = userVal !== undefined;
+          const isRight = isAnswered && q.accept.map(normalizeAnswer).includes(normalizeAnswer(userVal));
+
+          html += `
+            <article class="bg-white rounded-3xl p-4 sm:p-5 border border-banana-200/80 shadow-card fade-in">
+              <div class="flex items-start gap-2.5 mb-3">
+                <span class="shrink-0 bg-banana-100 text-banana-800 border border-banana-300 font-extrabold text-xs px-2.5 py-1 rounded-xl">
+                  Câu ${idx + 1}
+                </span>
+                <p class="font-semibold text-sm sm:text-base text-cocoa-900 leading-snug">${q.q}</p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input id="input_${q.id}" type="text" inputmode="decimal"
+                  value="${isAnswered ? userVal : ''}"
+                  ${isAnswered ? 'disabled' : ''}
+                  placeholder="Nhập đáp án số (ví dụ: 25,8)..."
+                  class="flex-1 bg-banana-50/70 border border-banana-300 rounded-2xl px-4 py-2.5 text-sm font-bold text-cocoa-900 focus:outline-none focus:ring-2 focus:ring-banana-400" />
+                <button onclick="submitShort('${q.id}')" ${isAnswered ? 'disabled' : ''}
+                  class="px-5 py-2.5 rounded-2xl font-bold text-sm transition ${
+                    isAnswered ? 'bg-gray-100 text-gray-400 cursor-default'
+                    : 'bg-cocoa-900 hover:bg-cocoa-800 text-banana-300 cursor-pointer shadow-sm'
+                  }">
+                  Kiểm tra
+                </button>
+              </div>
+              ${isAnswered ? `
+                <div class="mt-3.5 p-3.5 rounded-2xl border ${isRight ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'} fade-in">
+                  <p class="text-xs sm:text-sm font-bold ${isRight ? 'text-emerald-700' : 'text-rose-600'} mb-1">
+                    ${isRight ? '🎉 Tính chuẩn quá bạn ơi!' : `😅 Sai một xíu! Đáp án đúng là: ${q.ans}`}
+                  </p>
+                  <p class="text-xs sm:text-sm text-cocoa-800 leading-relaxed">
+                    <strong>Cách giải:</strong> ${q.explain}
+                  </p>
+                  <p class="text-xs text-banana-800 bg-banana-100/90 border border-banana-300/60 px-2.5 py-1.5 rounded-xl mt-2 inline-block">
+                    <strong>🍌 Công thức nhanh:</strong> ${q.tip}
+                  </p>
+                </div>
+              ` : ''}
+            </article>
+          `;
+        });
+      }
+
+      container.innerHTML = html;
+    }
+
+    // Khởi chạy ban đầu
+    renderQuestions();
+    updateScore();
+  </script>
+</body>
+</html>
